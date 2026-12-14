@@ -1,52 +1,145 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DigitalInnovationHubService: 
-      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/model.yaml#/DigitalInnovationHubService"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/swagger.yaml
 info:
-  description:  |
-    Provision of insights and trend on markets to companies to stimulate their internal innovation.
   title: DigitalInnovationHubService
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DigitalInnovationHubService
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/examples/example-normalized.jsonld"
+  description: Provision of insights and trend on markets to companies to stimulate their internal innovation.
+  version: 0.0.3
+externalDocs:
+  description: DigitalInnovationHubService data model
+  url: https://github.com/smart-data-models/dataModel.DigitalInnovationHub/tree/master/DigitalInnovationHubService
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDigitalInnovationHubServiceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DigitalInnovationHubService
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DigitalInnovationHubService'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DigitalInnovationHubService:DigitalInnovationHubService:b6IZuH0B_X_d5NJkB0eY
+                    type: DigitalInnovationHubService
+                    title: Trend watching
+                    description: Provision of insights and trend on markets to companies to stimulate their internal innovation
+                    serviceImage: https://www.sample-dih.com/logo.png
+                    category: Ecosystem
+                    serviceType: DIH Innovation Development
+                    serviceSubType: Trend watching
+                    target:
+                    - Engineers
+                    - Directors
+                    url: https://www.sample-dih.com/trend-watching
+                    additionalMaterial:
+                    - label: Brochure
+                      url: https://www.sample-dih.com/trend-watching/brochure.pdf
+                    contacts:
+                    - name: Mark Johnson
+                      email: mark.johnson@sample-dih.it
+                    author: John Doe
+                    relation:
+                    - id: urn:ngsi-ld:DigitalInnovationHubService:id:R5Ju4oO0_X_Jy8GO5d2
+                    - id: urn:ngsi-ld:DigitalInnovationHubService:id:D5yr9HT3_X_RH7Fy7H9
+                    dateSubmitted: '2020-07-07T15:05:59.408Z'
+                    dateUpdated: '2020-07-07T15:05:59.408Z'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DigitalInnovationHub/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DigitalInnovationHub/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DigitalInnovationHubService:DigitalInnovationHubService:b6IZuH0B_X_d5NJkB0eY
+                    type: DigitalInnovationHubService
+                    title:
+                      type: Property
+                      value: Trend watching
+                    description:
+                      type: Property
+                      value: Provision of insights and trend on markets to companies to stimulate their internal innovation
+                    serviceImage:
+                      type: Property
+                      value: https://www.sample-dih.com/logo.png
+                    category:
+                      type: Property
+                      value: Ecosystem
+                    serviceType:
+                      type: Property
+                      value: DIH Innovation Development
+                    serviceSubType:
+                      type: Property
+                      value: Trend watching
+                    target:
+                      type: Property
+                      value:
+                      - Engineers
+                      - Directors
+                    url:
+                      type: Property
+                      value: https://www.sample-dih.com/trend-watching
+                    additionalMaterial:
+                      type: Property
+                      value:
+                      - label: Brochure
+                        url: https://www.sample-dih.com/trend-watching/brochure.pdf
+                    contacts:
+                      type: Property
+                      value:
+                      - name: Mark Johnson
+                        email: mark.johnson@sample-dih.it
+                    author:
+                      type: Property
+                      value: John Doe
+                    relation:
+                      type: Relationship
+                      value:
+                      - id: urn:ngsi-ld:DigitalInnovationHubService:id:R5Ju4oO0_X_Jy8GO5d2
+                      - id: urn:ngsi-ld:DigitalInnovationHubService:id:D5yr9HT3_X_RH7Fy7H9
+                    dateSubmitted:
+                      type: Property
+                      value:
+                        type: DateTime
+                        value: '2020-07-07T15:05:59.408Z'
+                    dateUpdated:
+                      type: Property
+                      value:
+                        type: DateTime
+                        value: '2020-07-07T15:05:59.408Z'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DigitalInnovationHub/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DigitalInnovationHub/master/context.jsonld
+components:
+  schemas:
+    DigitalInnovationHubService:
+      $ref: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHubService/model.yaml#/DigitalInnovationHubService
