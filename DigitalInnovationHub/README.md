@@ -7,7 +7,7 @@ Version: 0.0.5
 Digital Innovation Hubs are one-stop-shops that help companies to become more competitive with regard to their business/production processes.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.DigitalInnovationHub/blob/master/DigitalInnovationHub/doc/spec.md)
 
