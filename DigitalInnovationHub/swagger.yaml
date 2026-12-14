@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DigitalInnovationHub: 
-      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/model.yaml#/DigitalInnovationHub"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/swagger.yaml
 info:
-  description:  |
-    Digital Innovation Hubs are one-stop-shops that help companies to become more competitive with regard to their business/production processes.
   title: DigitalInnovationHub
-  version: "0.0.4"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DigitalInnovationHub
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/examples/example-normalized.jsonld"
+  description: Digital Innovation Hubs are one-stop-shops that help companies to become more competitive with regard to their business/production processes.
+  version: 0.0.5
+externalDocs:
+  description: DigitalInnovationHub data model
+  url: https://github.com/smart-data-models/dataModel.DigitalInnovationHub/tree/master/DigitalInnovationHub
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDigitalInnovationHubEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DigitalInnovationHub
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DigitalInnovationHub'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DigitalInnovationHub:DigitalInnovationHub:Z6LGtH0B_X_d5NJkJEfB
+                    type: DigitalInnovationHub
+                    title: Sample DIH
+                    website: https://www.sample-dih.com/
+                    logo: https://www.sample-dih.com/logo.png
+                    description: Digital Innovation Hubs are one-stop-shops that help companies to become more competitive with regard to their business/production processes
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    address:
+                      streetAddress: Viale della Regione Siciliana Nord Ovest
+                      addressRegion: Sicily
+                      postalCode: '90146'
+                      addressCountry: IT
+                      addressLocality: Palermo
+                    representatives:
+                    - name: John
+                      surname: Doe
+                      email: john.doe@sample-dih.com
+                      role: Engineer
+                      responsibilities: Manufacturing engineer
+                    domain:
+                    - Manufacture of machinery and equipment
+                    competences:
+                    - Additive manufacturing (3D printing)
+                    socialAccounts:
+                      linkedin: https://www.linkedin.com/company/sample-dih
+                      facebook: https://www.facebook.com/sample.dih/
+                      twitter: https://www.twitter.com/sampledih
+                      instagram: https://www.instagram.com/lifeatsampledih
+                    relation:
+                    - id: urn:ngsi-ld:DigitalInnovationHub:id:R5Ju4oO0_X_Jy8GO5d2
+                    - id: urn:ngsi-ld:DigitalInnovationHub:id:D5yr9HT3_X_RH7Fy7H9
+                    dateSubmitted: '2020-07-07T15:05:59.408Z'
+                    dateUpdated: '2020-07-07T15:05:59.408Z'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DigitalInnovationHub/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DigitalInnovationHub/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DigitalInnovationHub:DigitalInnovationHub:Z6LGtH0B_X_d5NJkJEfB
+                    type: DigitalInnovationHub
+                    title:
+                      type: Property
+                      value: Sample DIH
+                    website:
+                      type: Property
+                      value: https://www.sample-dih.com/
+                    logo:
+                      type: Property
+                      value: https://www.sample-dih.com/logo.png
+                    description:
+                      type: Property
+                      value: Digital Innovation Hubs are one-stop-shops that help companies to become more competitive with regard to their business/production processes
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Viale della Regione Siciliana Nord Ovest
+                        addressRegion: Sicily
+                        postalCode: '90146'
+                        addressCountry: IT
+                        addressLocality: Palermo
+                    representatives:
+                      type: Property
+                      value:
+                      - name: John
+                        surname: Doe
+                        email: john.doe@sample-dih.com
+                        role: Engineer
+                        responsibilities: Manufacturing engineer
+                    domain:
+                      type: Property
+                      value:
+                      - Manufacture of machinery and equipment
+                    competences:
+                      type: Property
+                      value:
+                      - Additive manufacturing (3D printing)
+                    socialAccounts:
+                      type: Property
+                      value:
+                        linkedin: https://www.linkedin.com/company/sample-dih
+                        facebook: https://www.facebook.com/sample.dih/
+                        twitter: https://www.twitter.com/sampledih
+                        instagram: https://www.instagram.com/lifeatsampledih
+                    relation:
+                      type: Relationship
+                      value:
+                      - id: urn:ngsi-ld:DigitalInnovationHub:id:R5Ju4oO0_X_Jy8GO5d2
+                      - id: urn:ngsi-ld:DigitalInnovationHub:id:D5yr9HT3_X_RH7Fy7H9
+                    dateSubmitted:
+                      type: Property
+                      value:
+                        type: DateTime
+                        value: '2020-07-07T15:05:59.408Z'
+                    dateUpdated:
+                      type: Property
+                      value:
+                        type: DateTime
+                        value: '2020-07-07T15:05:59.408Z'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DigitalInnovationHub/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DigitalInnovationHub/master/context.jsonld
+components:
+  schemas:
+    DigitalInnovationHub:
+      $ref: https://smart-data-models.github.io/dataModel.DigitalInnovationHub/DigitalInnovationHub/model.yaml#/DigitalInnovationHub
